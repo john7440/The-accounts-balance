@@ -1,39 +1,20 @@
-# 🧠 Le compte est bon
+# Le compte est bon
 
-Un jeu interactif de **calcul mental** où le joueur combine des nombres pour atteindre un **nombre cible**. 
-Un bot *'intelligent'* peut également proposer une solution optimale.
+Jeu de calcul mental en console. Combinez les nombres disponibles pour atteindre une cible tirée au hasard entre 101 et 999.
 
-## 🎮 Fonctionnalités
-- **Génération aléatoire** d’un nombre cible entre **101 et 999**
-- **Sélection de nombres** parmi une liste de départ
-- **Choix d’opérateurs** mathématiques (+, -, *, /)
-- **Calculs successifs** avec mise à jour des nombres disponibles
-- **Détection automatique de victoire ou impossibilité de continuer**
-- **Suggestion de solution** par un bot utilisant une approche récursive
+## Lancer le jeu
 
-### 🧰 Technologies utilisées
-- **Python 3**
-- **Modules standards** : random, operator, itertools
+Avec Python 3, depuis la racine du dépôt :
 
-### 🚀 Pour lancer le jeu
-    python main.py
+```bash
+python the_accounts_balance.py
+```
 
-### 📦 Structure du projet
-- **main()** : point d’entrée du jeu
-- **generate_target_number()** : génère le nombre cible
-- **generate_balance_numbers()** : génère les nombres disponibles
-- **get_user_operation()** : prend en input l'opération entière de l'utilisateur
-- **calculate_operation()** : exécute l’opération et met à jour la liste
-- **bot_solver()** : algorithme de résolution automatique
-- **show_bot_solution()** : affiche la solution du bot
-- **display_game_state()** : affiche l’état du jeu
-- **ask_continue()** : demande au joueur s’il souhaite continuer à jouer
+Aucun paquet externe n’est nécessaire.
 
-### 🤖 Algorithme du bot
-Le bot explore **toutes les combinaisons possibles** de deux nombres avec les quatre opérateurs, en utilisant une **approche récursive**.
-Il cherche la **solution la plus proche** du nombre cible.
+## Jouer
 
-### ✅ Conditions de fin
-- Le **joueur atteint le nombre cible**
-- Il ne reste **plus assez de nombres pour continuer**
-- Le joueur choisit de **quitter**
+- Le jeu propose six nombres : deux valeurs aléatoires de 1 à 10 et les valeurs fixes 25, 50, 75 et 100.
+- À chaque tour, choisissez deux nombres et un opérateur (`+`, `-`, `*` ou `/`). Le résultat remplace les deux valeurs utilisées.
+- La partie se termine si la cible est atteinte, si moins de deux nombres restent disponibles ou si vous choisissez d’arrêter.
+- En fin de partie, vous pouvez demander une proposition du bot. Il cherche récursivement une solution proche de la cible. Sa recherche ne garantit pas de trouver toutes les solutions ni la meilleure possible.
